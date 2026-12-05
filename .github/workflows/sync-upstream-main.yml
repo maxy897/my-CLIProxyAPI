@@ -22,7 +22,7 @@ jobs:
           ref: main
           fetch-depth: 0
 
-      - name: Fast-forward main from upstream
+      - name: Merge upstream main
         run: |
           set -euo pipefail
           git remote add upstream https://github.com/router-for-me/CLIProxyAPI.git
@@ -30,5 +30,7 @@ jobs:
           git fetch --no-tags origin main
           git switch main
           git merge --ff-only origin/main
-          git merge --ff-only upstream/main
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git merge --no-edit upstream/main
           git push origin main
